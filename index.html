@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7d7e8">
+<title>حكايتنا يا سارة ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap');
+:root{--pink:#e889b5;--deep:#8f3c68;--ink:#4d3040;--cream:#fff8fb;--rose:#fce8f1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#fff7fb,#fbe7f0 55%,#fff9fc);color:var(--ink);font-family:'Cairo',sans-serif;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;color:#e99abb;opacity:.22;animation:float 13s linear infinite;font-size:22px}
+@keyframes float{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-10vh) rotate(35deg)}}
+main{position:relative;z-index:1;max-width:900px;margin:auto;padding:22px}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px 15px}
+.eyebrow{color:#a55b7d;letter-spacing:2px;font-weight:700}
+h1{font-family:'Amiri',serif;font-size:clamp(42px,9vw,76px);line-height:1.25;color:var(--deep);margin:12px 0}
+.subtitle{font-size:clamp(17px,4vw,22px);max-width:620px;line-height:2}
+.heartmark{font-size:54px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.scroll{margin-top:28px;border:1px solid #e9a9c5;border-radius:30px;padding:10px 22px;color:var(--deep);text-decoration:none;background:#fff9}
+section{margin:25px 0 48px}
+.section-title{text-align:center;color:var(--deep);font-family:'Amiri',serif;font-size:36px;margin:0 0 8px}
+.section-sub{text-align:center;color:#95677e;margin:0 0 24px}
+.timeline{position:relative;margin:25px auto;max-width:720px}
+.timeline:before{content:"";position:absolute;right:18px;top:8px;bottom:8px;width:2px;background:#e9a6c3}
+.event{position:relative;padding:0 55px 28px 0}
+.event:before{content:"❤";position:absolute;right:7px;top:0;color:#d66c9b;background:#fff0f6;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px}
+.date{display:inline-block;background:#f4c9dc;color:#813c60;border-radius:20px;padding:5px 14px;font-weight:800;font-size:14px}
+.event h3{margin:10px 0 5px;color:#813c60;font-size:21px}
+.event p{margin:0;line-height:2}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.photo{background:#fff;padding:9px;border-radius:18px;box-shadow:0 9px 25px #9d5b7718;transform:rotate(var(--r,0deg))}
+.photo img{width:100%;height:280px;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in}
+.photo figcaption{text-align:center;padding:10px 4px 3px;color:#86516b;font-size:14px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quote{background:#fff;border:1px solid #f5d4e2;border-radius:18px;padding:18px;text-align:center;line-height:2;box-shadow:0 8px 22px #9d5b7710}
+.quote b{color:#b34f7e}
+.letter{background:linear-gradient(145deg,#fff,#fff0f6);border:1px solid #f1c5d9;border-radius:24px;padding:25px;box-shadow:0 12px 30px #9d5b7715;line-height:2.2;font-size:17px}
+.letter p{margin:0 0 12px}
+.signature{text-align:left;color:var(--deep);font-weight:800;font-size:20px}
+footer{text-align:center;padding:30px 10px 45px;color:#98617c}
+.lightbox{display:none;position:fixed;inset:0;background:#170c13eF;z-index:5;align-items:center;justify-content:center;padding:18px}
+.lightbox img{max-width:95vw;max-height:90vh;border-radius:12px}
+.lightbox.show{display:flex}
+.close{position:absolute;top:15px;left:20px;color:white;font-size:32px;cursor:pointer}
+@media(max-width:600px){main{padding:14px}.gallery,.quotes{grid-template-columns:1fr}.photo img{height:auto;max-height:470px;object-fit:contain;background:#f8edf2}.hero{min-height:82vh}.section-title{font-size:31px}}
+
+.login-screen{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at top,#ffe5f0,#f7c8dc 55%,#f4dce7);display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .6s,visibility .6s}
+.login-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.login-card{width:min(100%,430px);background:#fffafc;border:1px solid #f0bfd4;border-radius:28px;padding:30px 24px;text-align:center;box-shadow:0 20px 60px #8f3c6826}
+.login-card .big-heart{font-size:54px}
+.login-card h2{font-family:'Amiri',serif;font-size:34px;color:#8f3c68;margin:8px 0}
+.login-card p{line-height:2;color:#80556b}
+.pass-input{width:100%;padding:15px;border:1px solid #e7b4ca;border-radius:14px;background:#fff;font:600 18px 'Cairo',sans-serif;text-align:center;outline:none;color:#63334c;letter-spacing:2px}
+.pass-input:focus{border-color:#c65d91;box-shadow:0 0 0 3px #e889b533}
+.enter-btn{width:100%;margin-top:13px;border:0;border-radius:14px;padding:14px;background:#b94f80;color:white;font:700 17px 'Cairo',sans-serif;cursor:pointer}
+.pass-error{min-height:25px;color:#b32652;font-size:13px;margin-top:8px}
+.music-control{position:fixed;bottom:16px;left:16px;z-index:10;border:1px solid #efc2d7;background:#fffaf0;color:#8f3c68;border-radius:30px;padding:10px 16px;font:700 13px 'Cairo',sans-serif;box-shadow:0 6px 20px #8f3c6822;cursor:pointer;display:none}
+.music-control.show{display:block}
+
+
+.love-letter-screen{display:none;position:fixed;inset:0;z-index:30;background:#351526eF;align-items:center;justify-content:center;padding:22px}
+.love-letter-screen.show{display:flex;animation:letterFade .45s ease}
+@keyframes letterFade{from{opacity:0}to{opacity:1}}
+.love-letter-card{width:min(100%,560px);background:linear-gradient(145deg,#fffafd,#ffeaf3);border:1px solid #f2bfd5;border-radius:28px;padding:30px 24px;text-align:center;box-shadow:0 25px 80px #170c1366;animation:letterPop .5s ease}
+@keyframes letterPop{from{transform:translateY(18px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.letter-heart{font-size:48px}
+.love-letter-card h2{font-family:'Amiri',serif;color:#8f3c68;font-size:32px;margin:8px 0 12px}
+.love-letter-card p{font-size:clamp(18px,4.5vw,23px);line-height:2.15;color:#63334c;margin:0 0 22px;font-weight:700}
+.love-letter-card button{border:0;border-radius:30px;padding:13px 22px;background:#b94f80;color:white;font:700 15px 'Cairo',sans-serif;cursor:pointer}
+
+
+.chat-heart-button{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 18px;border:1px solid #efbfd4;border-radius:24px;background:linear-gradient(145deg,#fff,#ffedf5);color:#8f3c68;font:700 18px 'Cairo',sans-serif;box-shadow:0 12px 30px #9d5b7718;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.chat-heart-button:hover{transform:translateY(-3px);box-shadow:0 16px 35px #9d5b7728}
+.chat-heart-icon{font-size:44px}
+.chat-heart-hint{font-size:13px;font-weight:400;color:#a36b86}
+.chat-memories-screen{display:none;position:fixed;inset:0;z-index:29;background:#351526ed;align-items:center;justify-content:center;padding:14px}
+.chat-memories-screen.show{display:flex}
+.chat-memories-panel{position:relative;width:min(100%,760px);max-height:90vh;overflow:auto;background:#fff8fb;border:1px solid #f1c5d9;border-radius:24px;padding:25px 18px;box-shadow:0 25px 80px #170c1366;text-align:center}
+.chat-close{position:sticky;top:0;float:left;border:0;border-radius:50%;width:38px;height:38px;background:#f7dce8;color:#8f3c68;font-size:28px;line-height:1;cursor:pointer}
+.chat-modal-heart{font-size:38px}
+.chat-memories-panel h2{font-family:'Amiri',serif;color:#8f3c68;font-size:30px;margin:5px 0}
+.chat-memories-panel>p{color:#95677e;margin:0 0 18px}
+.chat-gallery{display:grid;grid-template-columns:1fr;gap:14px;max-width:560px;margin:auto}
+.chat-gallery .photo{margin:0;transform:none}
+.chat-gallery .photo img{height:auto;max-height:65vh;object-fit:contain;background:#171717}
+
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <div class="big-heart">💗</div>
+    <div class="eyebrow">مكان صغير معمول بحب مخصوص ليكي</div>
+    <h2>أهلاً يا سارة</h2>
+    <p>قبل ما تدخلي تشوفي حكايتنا…<br>اكتبي تاريخ ميلادك كأنه مفتاح قلب بكر ❤️</p>
+    <input class="pass-input" id="passwordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="يوم / شهر / سنة" aria-label="كلمة المرور">
+    <button class="enter-btn" type="submit">افتحي حكايتنا ❤️</button>
+    <div class="pass-error" id="passError" aria-live="polite"></div>
+  </form>
+</div>
+<audio id="ourSong" src="assets/our-song.mp3" preload="auto" loop></audio>
+<button class="music-control" id="musicControl" type="button">⏸ إيقاف الأغنية</button>
+
+<div class="hearts" id="hearts"></div>
+<main>
+<header class="hero">
+  <div class="eyebrow">حكاية بدأت بكلمة… وكبرت بحب ❤️</div>
+  <div class="heartmark">💗</div>
+  <h1>حكايتنا يا سارة</h1>
+  <p class="subtitle">من أول كلام بينا، لأول اعتراف، ولكل ذكرى صغيرة بقت عندي بالدنيا كلها… دي حكايتنا.</p>
+  <a class="scroll" href="#story">انزلي نفتكر سوا ↓</a>
+</header>
+
+<section id="story">
+  <h2 class="section-title">أول فصول حكايتنا</h2>
+  <p class="section-sub">تواريخ عمرها ما هتكون عادية بالنسبة لي</p>
+  <div class="timeline">
+    <article class="event">
+      <span class="date">١ أبريل ٢٠٢٢</span>
+      <h3>أول يوم اتكلمنا فيه</h3>
+      <p>من يومها بدأت حكاية مكنتش أعرف إنها هتبقى من أجمل الحاجات في حياتي.</p>
+    </article>
+    <article class="event">
+      <span class="date">١٥ أبريل ٢٠٢٢</span>
+      <h3>اليوم اللي اعترفت فيه بحبي ليكي</h3>
+      <p>اليوم اللي قلبي قرر يقول اللي جواه… واللي فضلت ذكراه عايشة جوايا.</p>
+    </article>
+    <article class="event">
+      <span class="date">ذكرى التقديم للكلية</span>
+      <h3>من أجمل الأيام اللي قضيتها معاكي</h3>
+      <p>يوم ما كنت بقدملك على الكلية. الصور دي رجعتلي إحساس اليوم وتفاصيله، وخلتني أفتكر قد إيه وجودك بيخلّي اللحظات أحلى.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">صور بتحكي عننا</h2>
+  <p class="section-sub">كل صورة هنا وراها إحساس وذكرى ❤️</p>
+  <div class="gallery">
+    <figure class="photo" style="--r:-1deg"><img src="assets/heart-in-sand.jpg" alt="اسم سارة مرسوم داخل قلب على الرمل"><figcaption>سارة جوه قلبي… حتى على رملة البحر ❤️</figcaption></figure>
+    <figure class="photo" style="--r:1deg"><img src="assets/hands-heart.jpg" alt="إيدين عاملين شكل قلب"><figcaption>إيد في إيد… وقلوبنا مع بعض</figcaption></figure>
+  </div>
+</section>
+
+
+<section id="heart-messages">
+  <h2 class="section-title">كلام منك محفور جوه قلبي ❤️</h2>
+  <p class="section-sub">في كلام بيتقال وبيعدّي… وفي كلام بيفضل عايش جوانا.</p>
+  <button class="chat-heart-button" id="openChatMemories" type="button">
+    <span class="chat-heart-icon">💬❤️</span>
+    <span>افتحي كلامك اللي محفور جوه قلبي</span>
+    <span class="chat-heart-hint">اضغطي هنا وشوفي رسايلنا</span>
+  </button>
+</section>
+
+<section>
+  <h2 class="section-title">كلام عمري ما هنساه</h2>
+  <p class="section-sub">من رسايلنا اللي اتعلمت أحفظها بقلبي</p>
+  <div class="quotes">
+    <div class="quote">«مش هلاقي زيك يا بكر» <b>❤️</b></div>
+    <div class="quote">«ممتنة لوجودك أوي… مهوّن عليا حاجات كتير» <b>❤️</b></div>
+    <div class="quote">«شكراً على كل حاجة بجد» <b>❤️</b></div>
+    <div class="quote">«وأنا كمان بحبك» <b>❤️</b></div>
+    <div class="quote">«واشوفك دايماً أسعد وأحسن الناس» <b>❤️</b></div>
+    <div class="quote">«يارب دايماً أشوفك فرحان كده» <b>❤️</b></div>
+  </div>
+</section>
+
+<section id="message-transition" style="text-align:center">
+  <h2 class="section-title">لسه في كلمة من قلبي ليكي 💗</h2>
+  <p class="section-sub">لما تخلصي الذكريات، دوسي هنا… في رسالة مستنياكي.</p>
+  <button id="openLoveLetter" type="button" style="border:0;border-radius:30px;padding:13px 26px;background:#b94f80;color:white;font:700 16px 'Cairo',sans-serif;cursor:pointer;box-shadow:0 8px 22px #9d5b7730">افتحي رسالتي ليكي ❤️</button>
+</section>
+
+<section id="last-memory">
+  <h2 class="section-title">وآخر الحكاية… ذكرى لينا ❤️</h2>
+  <p class="section-sub">فيديو صغير يجمع لحظة من حكايتنا، وكل مرة تشوفيه افتكري إن لسه في ذكريات كتير جاية.</p>
+  <div style="max-width:680px;margin:0 auto;background:linear-gradient(145deg,#fff,#fff0f6);padding:10px;border:1px solid #f1c5d9;border-radius:24px;box-shadow:0 14px 35px #9d5b771c">
+    <video controls playsinline preload="metadata" style="display:block;width:100%;max-height:75vh;object-fit:contain;background:#21151c;border-radius:16px">
+      <source src="assets/our-memory-video.mp4" type="video/mp4">
+      المتصفح لا يدعم تشغيل الفيديو.
+    </video>
+    <div style="text-align:center;padding:14px 8px 5px;color:#8f3c68;font-weight:700">كل ذكرى معاكي غالية عندي يا سارة 💗</div>
+  </div>
+</section>
+
+<footer>لسه حكايتنا مكملة… ولسه أجمل الذكريات جاية 💞</footer>
+</main>
+
+
+<div class="chat-memories-screen" id="chatMemoriesScreen" aria-hidden="true">
+  <div class="chat-memories-panel" role="dialog" aria-modal="true" aria-labelledby="chatMemoriesTitle">
+    <button class="chat-close" id="closeChatMemories" type="button" aria-label="إغلاق">×</button>
+    <div class="chat-modal-heart">💗</div>
+    <h2 id="chatMemoriesTitle">كلام منك محفور جوه قلبي</h2>
+    <p>كل رسالة منك ليها مكان خاص عندي يا سارة ❤️</p>
+    <div class="chat-gallery">
+      <figure class="photo"><img src="assets/messages-1.jpg" alt="لقطات من رسايلنا"><figcaption>رسايل عمري ما أنساها ❤️</figcaption></figure>
+      <figure class="photo"><img src="assets/messages-2.jpg" alt="رسائل حب من ذكرياتنا"><figcaption>كل كلمة منك غالية عليا</figcaption></figure>
+      <figure class="photo"><img src="assets/messages-3.jpg" alt="رسائل ووعود بيننا"><figcaption>كلام محفور جوه قلبي</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="love-letter-screen" id="loveLetterScreen" aria-hidden="true">
+  <div class="love-letter-card" role="dialog" aria-modal="true" aria-labelledby="loveLetterTitle">
+    <div class="letter-heart">💌</div>
+    <h2 id="loveLetterTitle">رسالة من بكر لسارة</h2>
+    <p>أنا مهما عملت ومهما قولت مش هعرف اوصف حبى ليكى يا اطيب قلب فى الدنيا واجمل انسانه فى الدنيا كلها ربنا يخليكى ليا وما يحرمنى منك ابدا بحبك اوى ❤️ 👑</p>
+    <button id="closeLoveLetter" type="button">اقفلي الرسالة وشوفي المفاجأة ❤️</button>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox"><span class="close" id="close">×</span><img id="large" alt="صورة من ذكرياتنا"></div>
+<script>
+const holder=document.getElementById('hearts');
+for(let i=0;i<18;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','💗'][i%3];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(-Math.random()*14)+'s';h.style.animationDuration=(10+Math.random()*10)+'s';h.style.fontSize=(14+Math.random()*22)+'px';holder.appendChild(h)}
+const lb=document.getElementById('lightbox'), large=document.getElementById('large');
+document.querySelectorAll('.gallery img').forEach(img=>img.addEventListener('click',()=>{large.src=img.src;lb.classList.add('show')}));
+document.getElementById('close').onclick=()=>lb.classList.remove('show');
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('show')});
+
+const loginForm=document.getElementById('loginForm');
+const passwordInput=document.getElementById('passwordInput');
+const passError=document.getElementById('passError');
+const loginScreen=document.getElementById('loginScreen');
+const ourSong=document.getElementById('ourSong');
+const musicControl=document.getElementById('musicControl');
+loginForm.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const entered=passwordInput.value.replace(/[\/\-\s]/g,'');
+  if(entered!=='22102005'){
+    passError.textContent='مش ده المفتاح… جربي تاني يا سارة 💗';
+    passwordInput.value='';
+    passwordInput.focus();
+    return;
+  }
+  passError.textContent='';
+  loginScreen.classList.add('hidden');
+  musicControl.classList.add('show');
+  try{await ourSong.play();musicControl.textContent='⏸ إيقاف الأغنية';}
+  catch(err){musicControl.textContent='▶ تشغيل الأغنية';}
+});
+musicControl.addEventListener('click',async()=>{
+  if(ourSong.paused){
+    try{await ourSong.play();musicControl.textContent='⏸ إيقاف الأغنية';}
+    catch(err){musicControl.textContent='▶ تشغيل الأغنية';}
+  }else{
+    ourSong.pause();musicControl.textContent='▶ تشغيل الأغنية';
+  }
+});
+
+
+const openLoveLetter=document.getElementById('openLoveLetter');
+const loveLetterScreen=document.getElementById('loveLetterScreen');
+const closeLoveLetter=document.getElementById('closeLoveLetter');
+openLoveLetter.addEventListener('click',()=>{
+  loveLetterScreen.classList.add('show');
+  loveLetterScreen.setAttribute('aria-hidden','false');
+});
+closeLoveLetter.addEventListener('click',()=>{
+  loveLetterScreen.classList.remove('show');
+  loveLetterScreen.setAttribute('aria-hidden','true');
+  document.getElementById('last-memory').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+
+const chatMemoriesScreen=document.getElementById('chatMemoriesScreen');
+document.getElementById('openChatMemories').addEventListener('click',()=>{
+  chatMemoriesScreen.classList.add('show');
+  chatMemoriesScreen.setAttribute('aria-hidden','false');
+});
+document.getElementById('closeChatMemories').addEventListener('click',()=>{
+  chatMemoriesScreen.classList.remove('show');
+  chatMemoriesScreen.setAttribute('aria-hidden','true');
+});
+chatMemoriesScreen.addEventListener('click',e=>{
+  if(e.target===chatMemoriesScreen){
+    chatMemoriesScreen.classList.remove('show');
+    chatMemoriesScreen.setAttribute('aria-hidden','true');
+  }
+});
+
+</script>
+</body></html>
